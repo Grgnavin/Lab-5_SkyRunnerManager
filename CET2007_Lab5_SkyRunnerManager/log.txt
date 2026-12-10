@@ -1,0 +1,4 @@
+[2026-12-10 09:52:26] [-] users.json not found. Starting with an empty list.
+[2026-12-10 09:52:26] [-] results.json not found. Starting with an empty list.
+[2026-12-10 09:52:26] [-] No players found. Adding 12 starter players.
+[2026-12-10 09:52:26] [-] Program started.

@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v9.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v9.0": {
+      "CET2007_Lab5_SkyRunnerManager/1.0.0": {
+        "runtime": {
+          "CET2007_Lab5_SkyRunnerManager.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "CET2007_Lab5_SkyRunnerManager/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
