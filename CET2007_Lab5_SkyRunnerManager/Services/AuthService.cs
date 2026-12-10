@@ -36,7 +36,29 @@ public class AuthService
     /// </summary>
     public User SignUp(string username, string displayName, string email, string password)
     {
-        return null;   // TODO (Task 2)
+        if (FindUser(username) != null)
+            return null;
+
+        string salt = PasswordHasher.CreateSalt();
+        string hash = PasswordHasher.Hash(password, salt);
+
+        User newUser = new User
+        {
+            Username = username,
+            DisplayName = displayName,
+            Email = email,
+            Role = users.Count == 0 ? "Admin" : "Staff",
+            Salt = salt,
+            PasswordHash = hash,
+            CreatedOn = DateTime.Now
+        };
+
+        users.Add(newUser);
+        repository.Save(users);
+
+        Logger.GetInstance().Log("Created account for " + username);
+
+        return newUser;
     }
 
     /// <summary>
@@ -44,7 +66,21 @@ public class AuthService
     /// </summary>
     public User LogIn(string username, string password)
     {
-        return null;   // TODO (Task 2)
+        User user = FindUser(username);
+
+        if (user == null)
+            return null;
+
+        if (!PasswordHasher.Verify(password, user.Salt, user.PasswordHash))
+            return null;
+
+        user.LastLogin = DateTime.Now;
+
+        repository.Save(users);
+
+        Logger.GetInstance().Log("User logged in: " + username);
+
+        return user;
     }
 
     // ------------------------------------------------------------ Profile
@@ -62,6 +98,18 @@ public class AuthService
     /// </summary>
     public bool ChangePassword(User user, string currentPassword, string newPassword)
     {
-        return false;   // TODO (Task 3)
+        if (!PasswordHasher.Verify(currentPassword, user.Salt, user.PasswordHash))
+        return false;
+
+        string newSalt = PasswordHasher.CreateSalt();
+        string newHash = PasswordHasher.Hash(newPassword, newSalt);
+
+        user.Salt = newSalt;
+        user.PasswordHash = newHash;
+
+        repository.Save(users);
+        Logger.GetInstance().Log("Password changed for " + user.Username);
+
+        return true;
     }
 }

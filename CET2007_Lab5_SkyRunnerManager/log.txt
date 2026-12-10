@@ -2,3 +2,21 @@
 [2026-12-10 09:52:26] [-] results.json not found. Starting with an empty list.
 [2026-12-10 09:52:26] [-] No players found. Adding 12 starter players.
 [2026-12-10 09:52:26] [-] Program started.
+[2026-12-10 10:12:55] [-] users.json not found. Starting with an empty list.
+[2026-12-10 10:12:55] [-] Program started.
+[2026-12-10 10:13:30] [-] Created account for Melody_123
+[2026-12-10 10:13:52] [-] User logged in: Melody_123
+[2026-12-10 10:13:52] [Melody_123] Logged in.
+[2026-12-10 10:16:34] [Melody_123] Logged out.
+[2026-12-10 10:16:41] [-] Program finished.
+[2026-12-10 10:21:22] [-] Program started.
+[2026-12-10 10:22:05] [-] Created account for Navin_123
+[2026-12-10 10:22:19] [-] User logged in: Navin_123
+[2026-12-10 10:22:19] [Navin_123] Logged in.
+[2026-12-10 10:26:03] [Navin_123] Logged out.
+[2026-12-10 10:26:32] [-] User logged in: Navin_123
+[2026-12-10 10:26:32] [Navin_123] Logged in.
+[2026-12-10 10:30:00] [-] Program started.
+[2026-12-10 10:30:30] [-] User logged in: Melody_123
+[2026-12-10 10:30:30] [Melody_123] Logged in.
+[2026-12-10 10:30:51] [Melody_123] Password changed for Melody_123

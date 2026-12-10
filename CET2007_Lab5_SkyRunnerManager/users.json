@@ -1,0 +1,22 @@
+[
+  {
+    "Username": "Melody_123",
+    "DisplayName": "Melody",
+    "Email": "melody@gmail.com",
+    "Role": "Admin",
+    "Salt": "Z4lVmZp3yU0xwxeR87KUTw==",
+    "PasswordHash": "aYO0VlF3I79qnGI9Ttw\u002B4e6xMklC2Tmmo/85MKCi3hs=",
+    "CreatedOn": "2026-12-10T10:13:30.1563676+05:45",
+    "LastLogin": "2026-12-10T10:30:30.5276811+05:45"
+  },
+  {
+    "Username": "Navin_123",
+    "DisplayName": "Navin",
+    "Email": "navingrg@gmail.com",
+    "Role": "Staff",
+    "Salt": "b9e7cOP7AoOuKBmk8lzWfg==",
+    "PasswordHash": "Qj94l9pt9spfJl0ORM8AVMxoBidkE4\u002BQ2ayxAHsgeQE=",
+    "CreatedOn": "2026-12-10T10:22:05.3035009+05:45",
+    "LastLogin": "2026-12-10T10:26:32.6427426+05:45"
+  }
+]
