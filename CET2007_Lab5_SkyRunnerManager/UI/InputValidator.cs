@@ -67,6 +67,8 @@ public static class InputValidator
         while (true)
         {
             string password = ReadPassword("New password (8+ characters, letters and digits): ");
+            if (password == "0")
+                return "0";
             string problem = CheckPasswordStrength(password);
             if (problem != null)
             {
@@ -145,6 +147,8 @@ public static class InputValidator
         {
             Console.Write(prompt);
             string input = (Console.ReadLine() ?? "").Trim();
+            if (input == "0")
+            return "0";
             if (input.Length == 0)
                 ConsoleUI.ShowError(fieldName + " is required.");
             else if (input.Length < 3 || input.Length > 15)
@@ -163,6 +167,8 @@ public static class InputValidator
         {
             Console.Write(prompt);
             string input = (Console.ReadLine() ?? "").Trim();
+            if (input == "0")
+            return "0";
             if (input.Length < 2 || input.Length > 30)
                 ConsoleUI.ShowError("Name must be 2 to 30 characters long.");
             else if (!Regex.IsMatch(input, "^[A-Za-z .,'\"-]+$"))
@@ -178,6 +184,8 @@ public static class InputValidator
         {
             Console.Write(prompt);
             string input = (Console.ReadLine() ?? "").Trim();
+            if (input == "0")
+            return "0";
             if (input.Length == 0)
                 ConsoleUI.ShowError("Email is required.");
             else if (input.Length > 50)

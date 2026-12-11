@@ -61,40 +61,75 @@ public class App
     private void SignUpScreen()
     {
         ConsoleUI.ShowHeader("Welcome > Sign up");
+
+        Console.WriteLine("Press 0 at any time to return to the Welcome Menu.");
+        Console.WriteLine();
+
         string username = InputValidator.ReadIdentifier("Username (3-15 letters, digits or _): ", "Username");
+
+        if (username == "0")
+            return;
+
         if (auth.FindUser(username) != null)
         {
             ConsoleUI.ShowError("The username " + username + " is already taken.");
             ConsoleUI.Pause();
             return;
         }
+
         string displayName = InputValidator.ReadName("Display name: ");
+
+        if (displayName == "0")
+            return;
+
         string email = InputValidator.ReadEmail("Email: ");
+
+        if (email == "0")
+            return;
+
         string password = InputValidator.ReadNewPassword();
+
+        if (password == "0")
+            return;
+
         try
         {
             User user = auth.SignUp(username, displayName, email, password);
+
             if (user == null)
-                ConsoleUI.ShowWarning("Sign up is not built yet (Task 2).");
+                ConsoleUI.ShowWarning("Sign up could not be completed.");
             else
-                ConsoleUI.ShowSuccess("Account created. You are " + (user.IsAdmin ? "the Admin" : "a Staff member") +
-                                      ". Please log in.");
+                ConsoleUI.ShowSuccess("Account created. You are " +
+                    (user.IsAdmin ? "the Admin" : "a Staff member") +
+                    ". Please log in.");
         }
         catch (DuplicateUserException ex)
         {
             ConsoleUI.ShowError(ex.Message);
         }
+
         ConsoleUI.Pause();
     }
 
     private void LogInScreen()
     {
         ConsoleUI.ShowHeader("Welcome > Log in");
+        Console.WriteLine("Press 0 at any time to return to the Welcome Menu.");
+
         for (int attempt = 1; attempt <= MaxLoginAttempts; attempt++)
         {
             string username = InputValidator.ReadRequiredText("Username: ", 15);
+
+            if (username == "0")
+                return;
+
             string password = InputValidator.ReadPassword("Password: ");
+
+            if (password == "0")
+                return;
+
             User user = auth.LogIn(username, password);
+
             if (user != null)
             {
                 currentUser = user;
@@ -103,10 +138,12 @@ public class App
                 ConsoleUI.StatusText = user.DisplayName + " (" + user.Role + ")";
                 return;
             }
+
             int left = MaxLoginAttempts - attempt;
-            // The same message for a wrong username or a wrong password, so attackers learn nothing
-            ConsoleUI.ShowError("Username or password is incorrect." + (left > 0 ? " Attempts left: " + left + "." : ""));
+            ConsoleUI.ShowError("Username or password is incorrect." +
+                (left > 0 ? " Attempts left: " + left + "." : ""));
         }
+
         ConsoleUI.ShowError("Too many failed attempts. Returning to the Welcome screen.");
         ConsoleUI.Pause();
     }
