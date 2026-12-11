@@ -30,30 +30,35 @@ public static class InputValidator
     /// <summary>Reads a password and shows * for each character.</summary>
     public static string ReadPassword(string prompt)
     {
-        Console.Write(prompt);
-        StringBuilder password = new StringBuilder();
-        while (true)
+         Console.Write(prompt);
+    string password = "";
+
+    while (true)
+    {
+        ConsoleKeyInfo key = Console.ReadKey(true);
+
+        if (key.Key == ConsoleKey.Enter)
         {
-            ConsoleKeyInfo key = Console.ReadKey(true);
-            if (key.Key == ConsoleKey.Enter)
+            Console.WriteLine();
+            break;
+        }
+
+        if (key.Key == ConsoleKey.Backspace)
+        {
+            if (password.Length > 0)
             {
-                Console.WriteLine();
-                return password.ToString();
-            }
-            if (key.Key == ConsoleKey.Backspace)
-            {
-                if (password.Length > 0)
-                {
-                    password.Length--;
-                    Console.Write("\b \b");
-                }
-            }
-            else if (!char.IsControl(key.KeyChar))
-            {
-                password.Append(key.KeyChar);
-                Console.Write("*");
+                password = password.Substring(0, password.Length - 1);
+                Console.Write("\b \b");
             }
         }
+        else if (!char.IsControl(key.KeyChar))
+        {
+            password += key.KeyChar;
+            Console.Write("*");
+        }
+    }
+
+    return password;
     }
 
     /// <summary>Asks for a new password twice and checks it with CheckPasswordStrength().</summary>

@@ -268,17 +268,64 @@ public class App
         ConsoleUI.Pause();
     }
 
-    private void ChangePassword()
+        private void ChangePassword()
     {
         ConsoleUI.ShowHeader("Main Menu > My profile > Change password");
+
+        Console.WriteLine("Press 0 at any time to cancel and return to the Profile Menu.");
+        Console.WriteLine();
+
         string current = InputValidator.ReadPassword("Current password: ");
-        string newPassword = InputValidator.ReadNewPassword();
-        if (newPassword == current)
+
+        if (current == "0")
+        {
+            ConsoleUI.ShowWarning("Password change cancelled. Your password remains unchanged.");
+            ConsoleUI.Pause();
+            return;
+        }
+
+        string newPassword = InputValidator.ReadPassword(
+            "New password (8+ characters, letters and digits): ");
+
+        if (newPassword == "0")
+        {
+            ConsoleUI.ShowWarning("Password change cancelled. Your password remains unchanged.");
+            ConsoleUI.Pause();
+            return;
+        }
+
+        string error = InputValidator.CheckPasswordStrength(newPassword);
+
+        if (error != null)
+        {
+            ConsoleUI.ShowError(error);
+            ConsoleUI.Pause();
+            return;
+        }
+
+        string confirm = InputValidator.ReadPassword("Confirm new password: ");
+
+        if (confirm == "0")
+        {
+            ConsoleUI.ShowWarning("Password change cancelled. Your password remains unchanged.");
+        }
+        else if (newPassword != confirm)
+        {
+            ConsoleUI.ShowError("Passwords do not match.");
+        }
+        else if (newPassword == current)
+        {
             ConsoleUI.ShowError("The new password must be different from the current one.");
+        }
         else if (auth.ChangePassword(currentUser, current, newPassword))
-            ConsoleUI.ShowSuccess("Password changed.");
+        {
+            ConsoleUI.ShowSuccess("Password changed successfully.");
+        }
         else
+        {
             ConsoleUI.ShowError("Current password is incorrect. Nothing was changed.");
+        }
+
         ConsoleUI.Pause();
     }
 

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CET2007_Lab5_SkyRunnerManager")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c764fcd4002d3399210eb6be69138729e19b07d3")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1ba855728abfab37c90daf5757ee42f4e9d0a547")]
 [assembly: System.Reflection.AssemblyProductAttribute("CET2007_Lab5_SkyRunnerManager")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CET2007_Lab5_SkyRunnerManager")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
