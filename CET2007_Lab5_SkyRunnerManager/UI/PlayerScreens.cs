@@ -140,20 +140,29 @@ public class PlayerScreens
     private void RegisterPlayer()
     {
         ConsoleUI.ShowHeader("Main Menu > Players > Register");
+        Console.WriteLine("Enter 0 at any prompt to return to the Players Menu.\n");
+
         string tag = InputValidator.ReadIdentifier("Tag (3-15 letters, digits or _): ", "Tag");
+        if (tag == "0") return;
+
         if (manager.FindByTag(tag) != null)
         {
             ConsoleUI.ShowError("The tag " + tag + " is already registered.");
             ConsoleUI.Pause();
             return;
         }
+
         string name = InputValidator.ReadName("Name (2-30 characters): ");
+        if (name == "0") return;
+
         string tier = InputValidator.ReadChoiceFromList("Tier:", Player.TierOrder);
+        if (tier == "0") return;
 
         Console.WriteLine();
         Console.WriteLine("  Tag:  " + tag);
         Console.WriteLine("  Name: " + name);
         Console.WriteLine("  Tier: " + tier);
+
         if (InputValidator.ReadYesNo("Register this player?"))
         {
             try
@@ -170,29 +179,36 @@ public class PlayerScreens
         {
             ConsoleUI.ShowWarning("Registration cancelled.");
         }
+
         ConsoleUI.Pause();
     }
 
     private void RecordResult()
     {
         ConsoleUI.ShowHeader("Main Menu > Players > Record a match result");
+        Console.WriteLine("Enter 0 at the Tag prompt to return to the Players Menu.\n");
+
         Player player = FindPlayer("Tag: ");
         if (player == null)
             return;
+
         int points = InputValidator.ReadIntInRange("Points earned (0-100): ", 0, 100);
         bool won = InputValidator.ReadYesNo("Did " + player.Tag + " win?");
         double hours = InputValidator.ReadDoubleInRange("Hours played (0.1-5): ", 0.1, 5);
         DateTime date = InputValidator.ReadDateInRange("Match date (yyyy-MM-dd): ", SeasonStart, DateTime.Today);
+
+
         if (InputValidator.ReadYesNo("Save this result?"))
         {
             manager.RecordResult(player, points, won, hours, date);
             ConsoleUI.ShowSuccess("Result saved. " + player.Tag + " now has " + player.Points +
-                                  " points (rank " + player.Rank + ").");
+                                " points (rank " + player.Rank + ").");
         }
         else
         {
             ConsoleUI.ShowWarning("Nothing was saved.");
         }
+
         ConsoleUI.Pause();
     }
 
@@ -243,6 +259,8 @@ public class PlayerScreens
     private Player FindPlayer(string prompt)
     {
         string tag = InputValidator.ReadIdentifier(prompt, "Tag");
+        if (tag == "0")
+            return null;
         Player player = manager.FindByTag(tag);
         if (player == null)
         {

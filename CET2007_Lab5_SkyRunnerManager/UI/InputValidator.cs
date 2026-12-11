@@ -92,6 +92,8 @@ public static class InputValidator
         {
             Console.Write(prompt);
             string input = (Console.ReadLine() ?? "").Trim();
+            if(input == "0")
+                return 0;
             int value;
             if (!int.TryParse(input, out value))
                 ConsoleUI.ShowError("Please enter a whole number.");
