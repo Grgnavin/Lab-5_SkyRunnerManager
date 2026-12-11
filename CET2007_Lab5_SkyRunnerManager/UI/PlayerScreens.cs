@@ -56,7 +56,10 @@ public class PlayerScreens
     private void ViewPlayers()
     {
         ConsoleUI.ShowHeader("Main Menu > Players > View");
+        Console.WriteLine("0. Back to Players Menu");
         string order = InputValidator.ReadChoiceFromList("Sort by:", PlayerManager.SortOrders);
+        if (order == "0")
+        return;
         Console.WriteLine();
         ConsoleUI.ShowPlayerTable("Players by " + order, manager.GetSorted(order), manager.Count);
         ConsoleUI.Pause();

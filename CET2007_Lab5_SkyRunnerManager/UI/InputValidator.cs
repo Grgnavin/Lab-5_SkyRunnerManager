@@ -232,9 +232,17 @@ public static class InputValidator
     public static string ReadChoiceFromList(string title, string[] items)
     {
         Console.WriteLine(title);
+
         for (int i = 0; i < items.Length; i++)
             Console.WriteLine("  " + (i + 1) + ". " + items[i]);
-        int choice = ReadIntInRange("Choose (1-" + items.Length + "): ", 1, items.Length);
+
+        Console.WriteLine("  0. Back");
+
+        int choice = ReadIntInRange("Choose (0-" + items.Length + "): ", 0, items.Length);
+
+        if (choice == 0)
+            return "0";
+
         return items[choice - 1];
     }
 }
