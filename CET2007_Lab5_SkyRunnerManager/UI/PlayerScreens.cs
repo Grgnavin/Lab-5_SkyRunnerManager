@@ -69,6 +69,8 @@ public class PlayerScreens
     {
         ConsoleUI.ShowHeader("Main Menu > Players > Search");
         string type = InputValidator.ReadChoiceFromList("Search by:", SearchTypes);
+        if (type == "0")
+        return;
         List<Player> result;
         string title;
         if (type == "Tag (exact)")
