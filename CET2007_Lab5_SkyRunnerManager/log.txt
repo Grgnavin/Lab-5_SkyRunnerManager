@@ -20,3 +20,15 @@
 [2026-12-10 10:30:30] [-] User logged in: Melody_123
 [2026-12-10 10:30:30] [Melody_123] Logged in.
 [2026-12-10 10:30:51] [Melody_123] Password changed for Melody_123
+[2026-12-10 10:41:46] [-] Program started.
+[2026-12-10 10:43:47] [-] User logged in: Melody_123
+[2026-12-10 10:43:47] [Melody_123] Logged in.
+[2026-12-10 10:44:13] [Melody_123] Exported exports\players_20261210_104413.csv
+[2026-12-11 07:58:04] [-] Program started.
+[2026-12-11 07:58:25] [-] User logged in: Melody_123
+[2026-12-11 07:58:25] [Melody_123] Logged in.
+[2026-12-11 07:58:31] [Melody_123] Created backup: backups\results_20261211_075831.json
+[2026-12-11 07:59:19] [Melody_123] Logged out.
+[2026-12-11 08:00:29] [-] User logged in: Melody_123
+[2026-12-11 08:00:29] [Melody_123] Logged in.
+[2026-12-11 08:00:39] [Melody_123] Exported exports\summary_20261211_080039.txt

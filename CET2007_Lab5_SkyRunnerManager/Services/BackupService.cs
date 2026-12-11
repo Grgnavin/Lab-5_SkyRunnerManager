@@ -24,7 +24,21 @@ public class BackupService
     /// </summary>
     public string CreateBackup()
     {
-        return null;   // TODO (Task 5)
+        if (!File.Exists(dataFile))
+            return null;
+
+        Directory.CreateDirectory(backupFolder);
+
+        string fileName = "results_" +
+            DateTime.Now.ToString("yyyyMMdd_HHmmss") + ".json";
+
+        string backupPath = Path.Combine(backupFolder, fileName);
+
+        File.Copy(dataFile, backupPath, true);
+
+        Logger.GetInstance().Log("Created backup: " + backupPath);
+
+        return backupPath;
     }
 
     /// <summary>
@@ -33,7 +47,38 @@ public class BackupService
     /// </summary>
     public bool Restore(string backupPath)
     {
-        return false;   // TODO (Task 5)
+        try
+        {
+            if (!File.Exists(backupPath))
+                return false;
+
+            string json = File.ReadAllText(backupPath);
+
+            List<Player> players =
+                JsonSerializer.Deserialize<List<Player>>(json);
+
+            if (players == null)
+                return false;
+
+            foreach (Player player in players)
+            {
+                if (player == null ||
+                    string.IsNullOrWhiteSpace(player.Tag) ||
+                    string.IsNullOrWhiteSpace(player.Name) ||
+                    string.IsNullOrWhiteSpace(player.Tier))
+                    return false;
+            }
+
+            File.Copy(backupPath, dataFile, true);
+
+            Logger.GetInstance().Log("Restored backup: " + backupPath);
+
+            return true;
+        }
+        catch
+        {
+            return false;
+        }
     }
 
     // ------------------------------------------------------------ Given
